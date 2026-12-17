@@ -5,6 +5,7 @@ const connectDB = require('./config/db');
 const authRoutes = require('./routes/auth');
 const timetableRoutes = require('./routes/timetable');
 const notesRoutes = require('./routes/notes');
+const complaintsRoutes = require('./routes/complaints');
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.use(express.json());
 app.use('/api/auth', authRoutes);
 app.use('/api/timetable', timetableRoutes);
 app.use('/api/notes', notesRoutes);
+app.use('/api/complaints', complaintsRoutes);
 
 app.get('/', (req, res) => {
   res.send('Campus Helper API is running 🚀');
