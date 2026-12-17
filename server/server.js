@@ -6,6 +6,7 @@ const authRoutes = require('./routes/auth');
 const timetableRoutes = require('./routes/timetable');
 const notesRoutes = require('./routes/notes');
 const complaintsRoutes = require('./routes/complaints');
+const noticesRoutes = require('./routes/notices');
 
 const app = express();
 
@@ -18,6 +19,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api/timetable', timetableRoutes);
 app.use('/api/notes', notesRoutes);
 app.use('/api/complaints', complaintsRoutes);
+app.use('/api/notices', noticesRoutes);
+
 
 app.get('/', (req, res) => {
   res.send('Campus Helper API is running 🚀');
