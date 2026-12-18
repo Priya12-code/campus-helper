@@ -1,26 +1,26 @@
-import { useEffect, useState } from 'react';
-import api from './api';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import ProtectedRoute from './components/ProtectedRoute';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Dashboard from './pages/Dashboard';
 
 export default function App() {
-  const [status, setStatus] = useState('Checking server...');
-
-  useEffect(() => {
-    api
-      .get('/notices')
-      .then(() => setStatus('Connected to backend ✅'))
-      .catch((err) =>
-        setStatus(
-          err.response
-            ? 'Backend reachable ✅ (it asked for login, which is expected)'
-            : 'Cannot reach backend ❌ - is the server running?'
-        )
-      );
-  }, []);
-
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-slate-100 p-6">
-      <h1 className="text-3xl font-bold text-indigo-600">🏫 Campus Helper</h1>
-      <p className="mt-4 text-slate-700">{status}</p>
-    </div>
+    <AuthProvider>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </AuthProvider>
   );
 }
