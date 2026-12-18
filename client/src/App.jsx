@@ -6,6 +6,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Timetable from './pages/Timetable';
+import Complaints from './pages/Complaints';
 
 // Temporary page. We replace these one by one on Days 11 to 14.
 function ComingSoon({ title }) {
@@ -34,7 +35,7 @@ export default function App() {
           <Route path="/" element={<Dashboard />} />
          <Route path="/timetable" element={<Timetable />} />
           <Route path="/notes" element={<ComingSoon title="Notes" />} />
-          <Route path="/complaints" element={<ComingSoon title="Complaints" />} />
+          <Route path="/complaints" element={<Complaints />} />
           <Route path="/notices" element={<ComingSoon title="Notices" />} />
           <Route
             path="/admin"
