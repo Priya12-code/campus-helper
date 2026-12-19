@@ -13,4 +13,21 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+// If the backend says "your wristband is not valid", log out and go to login
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const url = error.config?.url || '';
+    const isAuthForm = url.includes('/auth/login') || url.includes('/auth/register');
+    const onAuthPage = ['/login', '/register'].includes(window.location.pathname);
+
+    if (error.response?.status === 401 && !isAuthForm && !onAuthPage) {
+      localStorage.removeItem('token');
+      window.location.href = '/login';
+    }
+
+    return Promise.reject(error);
+  }
+);
+
 export default api;
