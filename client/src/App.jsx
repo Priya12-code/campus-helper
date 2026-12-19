@@ -6,17 +6,10 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Timetable from './pages/Timetable';
+import Notes from './pages/Notes';
 import Complaints from './pages/Complaints';
-
-// Temporary page. We replace these one by one on Days 11 to 14.
-function ComingSoon({ title }) {
-  return (
-    <div className="bg-white rounded-2xl shadow-sm p-8 text-center">
-      <h1 className="text-xl font-bold text-slate-800">{title}</h1>
-      <p className="text-slate-500 mt-2">Coming soon 🚧</p>
-    </div>
-  );
-}
+import Notices from './pages/Notices';
+import Admin from './pages/Admin';
 
 export default function App() {
   return (
@@ -33,15 +26,15 @@ export default function App() {
           }
         >
           <Route path="/" element={<Dashboard />} />
-         <Route path="/timetable" element={<Timetable />} />
-          <Route path="/notes" element={<ComingSoon title="Notes" />} />
+          <Route path="/timetable" element={<Timetable />} />
+          <Route path="/notes" element={<Notes />} />
           <Route path="/complaints" element={<Complaints />} />
-          <Route path="/notices" element={<ComingSoon title="Notices" />} />
+          <Route path="/notices" element={<Notices />} />
           <Route
             path="/admin"
             element={
               <ProtectedRoute adminOnly>
-                <ComingSoon title="Admin" />
+                <Admin />
               </ProtectedRoute>
             }
           />
